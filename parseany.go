@@ -1281,6 +1281,7 @@ iterRunes:
 				//   17:57:51 MST 2009
 				//   timeWsAMPMMaybe
 				//     05:24:37 PM
+				//     05:24:37 PM 2009
 				// timeWsOffset
 				//   15:04:05 -0700
 				//   00:12:00 +0000 UTC
@@ -1364,6 +1365,13 @@ iterRunes:
 				}
 			case timeWsAlphaWs:
 				//   17:57:51 MST 2009
+
+			case timeWsAMPM:
+				// 05:24:37 PM 2009
+				if p.yeari == 0 && r == ' ' && i+1 < len(datestr) && unicode.IsDigit(rune(datestr[i+1])) {
+					p.yeari = i + 1
+					p.stateTime = timeWsAlphaWs
+				}
 
 			case timeWsAlphaZoneOffset:
 				// 06:20:00 UTC-05

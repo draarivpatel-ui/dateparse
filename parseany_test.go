@@ -794,3 +794,21 @@ func TestLowercaseAMPM(t *testing.T) {
 		}
 	}
 }
+
+func TestAMPMBeforeYear(t *testing.T) {
+	for in, want := range map[string]string{
+		"Fri May 8 5:15 pm 2009":     "2009-05-08 17:15:00 +0000 UTC",
+		"Fri May 8 12:30:45 am 2009": "2009-05-08 00:30:45 +0000 UTC",
+		"May 8 05:15:20 am 2009":     "2009-05-08 05:15:20 +0000 UTC",
+		"May 8 05:15:20 PM 2009":     "2009-05-08 17:15:20 +0000 UTC",
+	} {
+		tm, err := ParseAny(in)
+		if err != nil {
+			t.Errorf("%q: unexpected error %v", in, err)
+			continue
+		}
+		if got := tm.String(); got != want {
+			t.Errorf("%q: got %s, want %s", in, got, want)
+		}
+	}
+}
